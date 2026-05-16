@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Makan Sabah!</title>
+    <link rel="icon" type="image/png" href="kit_chai_ping.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="menu">
+         <a href="index.html">Home</a>
+         <a href="dishes.html">Sabah Dishes</a>
+         <a href="streetfood.html">Sino-Native Food</a>
+         <a href="about.html" class="active">About</a>
+         <a href="contact.html">Contact</a>
+         <button id="theme-toggle" class="toggle-btn">☀️ Light Mode</button>
+    </div>
+
+    <div class="header-container">
+        <div class="hero-overlay">
+            <h1>About Makan Sabah!</h1>
+            <p>Our Mission and Passion for Bornean Flavours</p>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="card">
+            <h2>Our Story</h2>
+            <p>Makan Sabah! was created out of a deep love for the incredible food culture of Sabah, Borneo. While Malaysian food is famous worldwide, the unique, traditional flavours of the Land Below the Wind often remain a hidden secret. This website is here to change that by putting Sabahan cuisine in the spotlight.</p>
+        </div>
+
+        <div class="card">
+            <h2>Our Mission</h2>
+            <p>We are dedicated to documenting authentic local dishes, tracking down the best street food stalls, and exploring the rich food traditions of Sabah's diverse indigenous communities. Whether you are a local food lover or a curious traveler, we want to be your ultimate guide to eating in Sabah.</p>
+        </div>
+
+        <div class="card">
+            <h2>What We Review</h2>
+            <p>From traditional Kadazan-Dusun and Bajau native delicacies to iconic Sino-Sabahan coffee shop staples and fresh coastal seafood, we cover it all. Every review is done with a passion for keeping local food heritage alive.</p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Makan Sabah! All Rights Reserved. Made with love for Bornean food.
+    </footer>
+
+    <div id="image-modal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modal-img">
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+            toggleBtn.textContent = '🌙 Dark Mode';
+        }
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            if (document.body.classList.contains('light-mode')) {
+                toggleBtn.textContent = '🌙 Dark Mode';
+                localStorage.setItem('theme', 'light');
+            } else {
+                toggleBtn.textContent = '☀️ Light Mode';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        const modal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-img');
+        const images = document.querySelectorAll('img');
+        images.forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', () => {
+                modal.style.display = 'flex';
+                modalImg.src = img.src;
+            });
+        });
+        modal.addEventListener('click', () => { modal.style.display = 'none'; });
+    </script>
+</body>
+</html>

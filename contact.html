@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Makan Sabah!</title>
+    <link rel="icon" type="image/png" href="kit_chai_ping.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="menu">
+         <a href="index.html">Home</a>
+         <a href="dishes.html">Sabah Dishes</a>
+         <a href="streetfood.html">Sino-Native Food</a>
+         <a href="about.html">About</a>
+         <a href="contact.html" class="active">Contact</a>
+         <button id="theme-toggle" class="toggle-btn">☀️ Light Mode</button>
+    </div>
+
+    <div class="header-container">
+        <div class="hero-overlay">
+            <h1>Get In Touch</h1>
+            <p>Have a Sabahan food recommendation or feedback? Let us know!</p>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="card">
+            <h2>Contact Information</h2>
+            <p><strong>Email:</strong> hello@://example.com</p>
+            <p><strong>Location:</strong> Kota Kinabalu, Sabah, Borneo</p>
+        </div>
+
+        <div class="card">
+            <h2>Send Us a Message</h2>
+            <form class="contact-form" action="#" method="post">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+                <label for="email">Your Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                <label for="message">Your Favourite Sabahan Food / Message:</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell us what you think..." required></textarea>
+
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Makan Sabah! All Rights Reserved. Made with love for Bornean food.
+    </footer>
+
+    <div id="image-modal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modal-img">
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+            toggleBtn.textContent = '🌙 Dark Mode';
+        }
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            if (document.body.classList.contains('light-mode')) {
+                toggleBtn.textContent = '🌙 Dark Mode';
+                localStorage.setItem('theme', 'light');
+            } else {
+                toggleBtn.textContent = '☀️ Light Mode';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        const modal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-img');
+        const images = document.querySelectorAll('.card img');
+        images.forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', () => {
+                modal.style.display = 'flex';
+                modalImg.src = img.src;
+            });
+        });
+        modal.addEventListener('click', () => { modal.style.display = 'none'; });
+    </script>
+</body>
+</html>
